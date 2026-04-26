@@ -1,0 +1,4 @@
+@import "tailwindcss";
+body {
+  transition: opacity 0.5s ease;
+}
