@@ -4,78 +4,126 @@ import image7 from "../assets/images/image copy 7.png";
 
 const TIERS = [
   {
-    name: "Green status",
-    subtitle: "Less than 500★ Stars earned each year",
-    color: "border-green-700",
-    titleColor: "text-green-800",
+    name: "Green",
+    stars: "Less than 500★ / year",
+    subtitle: "Your journey starts here",
+    bg: "#1e3932",
+    checkColor: "#cba258",
+    badgeBg: "rgba(255,255,255,0.18)",
     benefits: [
       "Free treat on your birthday",
       "Earn 1★ Star per $1 spent",
-      "Free Mod Mondays—customize your drink once a month, on us",
+      "Free Mod Mondays — customize your drink once a month, on us",
       "Early access, personalized offers and games",
-      "Bonus Stars for qualifying digital reloads to your Starbucks Card",
+      "Bonus Stars for qualifying digital reloads",
       "Double Stars with personal cup",
     ],
   },
   {
-    name: "Gold status",
-    subtitle: "500+★ Stars earned each year",
-    color: "border-yellow-600",
-    titleColor: "text-yellow-700",
+    name: "Gold",
+    stars: "500+★ / year",
+    subtitle: "Loyal sips, golden perks",
+    bg: "#745a28",
+    checkColor: "#f5d78e",
+    badgeBg: "rgba(255,255,255,0.18)",
     benefits: [
       "7 days to redeem your birthday treat",
       "Earn 1.2★ Stars per $1 spent",
-      "Stars won’t expire",
-      "Free Mod Mondays—customize your drink once a month, on us",
+      "Stars won't expire",
+      "Free Mod Mondays — customize your drink once a month, on us",
       "Early access, personalized offers and games",
-      "Bonus Stars for qualifying digital reloads to your Starbucks Card",
+      "Bonus Stars for qualifying digital reloads",
       "Double Stars with personal cup",
       "4 more Double Star Days per year",
     ],
   },
   {
-    name: "Reserve status",
-    subtitle: "2,500+★ Stars earned each year",
-    color: "border-amber-700",
-    titleColor: "text-amber-800",
+    name: "Reserve",
+    stars: "2,500+★ / year",
+    subtitle: "Our most devoted regulars",
+    bg: "#00635a",
+    checkColor: "#7de8d8",
+    badgeBg: "rgba(255,255,255,0.22)",
     benefits: [
       "30 days to redeem your birthday treat",
       "Earn 1.7★ Stars per $1 spent",
-      "Stars won’t expire",
-      "Free Mod Mondays—customize your drink once a month, on us",
+      "Stars won't expire",
+      "Free Mod Mondays — customize your drink once a month, on us",
       "Early access, personalized offers and games",
-      "Bonus Stars for qualifying digital reloads to your Starbucks Card",
+      "Bonus Stars for qualifying digital reloads",
       "Double Stars with personal cup",
       "Access to exclusive global coffee experiences",
-      "A free personalized Reserve Card to mark your achievement",
+      "A free personalized Reserve Card",
       "6 more Double Star Days per year",
     ],
   },
 ];
 
+const SirenLogo = () => (
+  <svg
+    width="90"
+    height="90"
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    style={{
+      position: "absolute",
+      right: 16,
+      top: 16,
+      opacity: 0.13,
+      pointerEvents: "none",
+    }}
+  >
+    <circle cx="50" cy="50" r="48" stroke="white" strokeWidth="3" />
+    <circle cx="50" cy="50" r="36" stroke="white" strokeWidth="1.5" />
+    <ellipse cx="50" cy="38" rx="10" ry="13" fill="white" />
+    <path d="M30 62 Q50 80 70 62" stroke="white" strokeWidth="2" fill="none" />
+    <path d="M26 55 Q20 65 28 72" stroke="white" strokeWidth="2" fill="none" />
+    <path d="M74 55 Q80 65 72 72" stroke="white" strokeWidth="2" fill="none" />
+  </svg>
+);
+
+const StarIcon = ({ color }) => (
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill={color}
+    style={{ flexShrink: 0 }}
+  >
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+);
+
+const CheckIcon = ({ color }) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="2.5"
+    style={{ flexShrink: 0, marginTop: 2 }}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
 export default function Reward() {
   const navigate = useNavigate();
-
   const [loadingType, setLoadingType] = useState(null);
   const [progress, setProgress] = useState(0);
 
   const startLoading = (path, type) => {
     if (loadingType) return;
-
     setLoadingType(type);
     setProgress(0);
-
     let value = 0;
-
     const interval = setInterval(() => {
       value += 8;
       setProgress(value);
-
-      if (value >= 100) {
-        clearInterval(interval);
-      }
+      if (value >= 100) clearInterval(interval);
     }, 60);
-
     setTimeout(() => {
       navigate(path);
       setLoadingType(null);
@@ -84,7 +132,7 @@ export default function Reward() {
   };
 
   return (
-    <div>
+    <div style={{ fontFamily: "'Lato', sans-serif" }}>
       {/* ───────── PROGRESS BAR ───────── */}
       {loadingType && (
         <div
@@ -98,7 +146,6 @@ export default function Reward() {
         <h1 className="text-lg md:text-xl font-extrabold">
           Introducing the new Starbucks® Rewards
         </h1>
-
         <p className="text-sm font-semibold mt-1 whitespace-nowrap overflow-hidden text-ellipsis max-w-full mx-auto tracking-wide">
           With new ways to earn free favorites and more ways than ever to
           celebrate our best customers, it's a great day to be a member.
@@ -112,17 +159,13 @@ export default function Reward() {
           <h1 className="text-sm md:text-[18px] text-[#7a5231] font-extrabold mb-4 tracking-[0.1em]">
             STARBUCKS® REWARDS
           </h1>
-
           <h2 className="text-2xl md:text-6xl font-bold mb-4 leading-tight">
             Free coffee is just the beginning
           </h2>
-
           <p className="text-base md:text-lg mb-6 max-w-md text-[#1e3932]/80">
             Join now to start enjoying exclusive benefits and unlocking more of
             what you love.
           </p>
-
-          {/* BUTTON */}
           <button
             onClick={() => startLoading("/join", "join")}
             disabled={loadingType !== null}
@@ -137,14 +180,14 @@ export default function Reward() {
           <img
             src={image7}
             alt="Coffee"
-            className="w-[220px] sm:w-[280px] md:w-[340px] rounded-2xl  object-cover"
+            className="w-[220px] sm:w-[280px] md:w-[340px] rounded-2xl object-cover"
           />
         </div>
       </div>
 
-      <div className="w-full py-16 px-6">
-        {/* TOP TITLE */}
-        <div className="text-center mb-12">
+      {/* ───────── HOW IT WORKS ───────── */}
+      <div className="w-full py-16 px-6 ">
+        <div className="text-center mb-12 ">
           <h1 className="text-2xl md:text-3xl font-bold text-[#1e3932]">
             How it works
           </h1>
@@ -153,9 +196,7 @@ export default function Reward() {
           </p>
         </div>
 
-        {/* 3 COLUMNS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto text-center">
-          {/* ITEM 1 */}
           <div className="flex flex-col items-center">
             <img
               src="https://img.icons8.com/ios/100/8B5E3C/star.png"
@@ -171,7 +212,6 @@ export default function Reward() {
             </p>
           </div>
 
-          {/* ITEM 2 */}
           <div className="flex flex-col items-center">
             <img
               src="https://img.icons8.com/ios/100/8B5E3C/coffee-to-go.png"
@@ -187,7 +227,6 @@ export default function Reward() {
             </p>
           </div>
 
-          {/* ITEM 3 */}
           <div className="flex flex-col items-center">
             <img
               src="https://img.icons8.com/ios/100/8B5E3C/like--v1.png"
@@ -204,36 +243,171 @@ export default function Reward() {
           </div>
         </div>
       </div>
-          <div className="w-full max-w-5xl mx-auto px-6 py-10 space-y-10">
-      <h1 className="text-3xl font-bold text-center">
-        Starbucks® Rewards Status
-      </h1>
 
-      {TIERS.map((tier, index) => (
-        <div
-          key={index}
-          className={`border-l-4 ${tier.color} bg-white shadow-sm rounded-lg p-6`}
-        >
-          {/* Header */}
-          <div className="mb-4">
-            <h2 className={`text-2xl font-bold ${tier.titleColor}`}>
-              {tier.name}
-            </h2>
-            <p className="text-gray-600">{tier.subtitle}</p>
-          </div>
-
-          {/* Benefits */}
-          <ul className="space-y-2 text-gray-700">
-            {tier.benefits.map((item, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="text-green-600 font-bold">✓</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+      {/* ───────── TIER CARDS ───────── */}
+      <div className="w-full  py-16 px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1e3932]">
+           Get rewarded for your routine
+          </h2>
+          <p className="text-gray-600 mt-2">
+            As your status grows, so do your benefits.
+          </p>
         </div>
-      ))}
-    </div>
+
+        {/* Row of cards */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 20,
+            alignItems: "stretch",
+            maxWidth: 1100,
+            margin: "0 auto",
+          }}
+        >
+          {TIERS.map((tier) => (
+            <div
+              key={tier.name}
+              style={{
+                position: "relative",
+                overflow: "hidden",
+                borderRadius: 20,
+                padding: "28px 24px 24px",
+                background: tier.bg,
+                color: "#fff",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              {/* Background circles */}
+              <div
+                style={{
+                  position: "absolute",
+                  right: -40,
+                  top: -40,
+                  width: 200,
+                  height: 200,
+                  borderRadius: "50%",
+                  background: "#fff",
+                  opacity: 0.08,
+                  pointerEvents: "none",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  right: 40,
+                  bottom: -60,
+                  width: 150,
+                  height: 150,
+                  borderRadius: "50%",
+                  background: "#fff",
+                  opacity: 0.06,
+                  pointerEvents: "none",
+                }}
+              />
+
+              <SirenLogo />
+
+              {/* Stars badge */}
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  background: tier.badgeBg,
+                  border: "1px solid rgba(255,255,255,0.3)",
+                  borderRadius: 20,
+                  padding: "4px 12px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: "0.03em",
+                  marginBottom: 16,
+                  width: "fit-content",
+                }}
+              >
+                <StarIcon color="#cba258" />
+                {tier.stars}
+              </div>
+
+              {/* Tier name & subtitle */}
+              <p
+                style={{
+                  fontSize: 26,
+                  fontWeight: 900,
+                  letterSpacing: "-0.5px",
+                  margin: "0 0 4px",
+                }}
+              >
+                {tier.name}
+              </p>
+              <p
+                style={{
+                  fontSize: 13,
+                  opacity: 0.7,
+                  margin: "0 0 18px",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                {tier.subtitle}
+              </p>
+
+              {/* Divider */}
+              <div
+                style={{
+                  borderTop: "1px solid rgba(255,255,255,0.2)",
+                  marginBottom: 16,
+                }}
+              />
+
+              {/* Benefits */}
+              <ul
+                style={{
+                  listStyle: "none",
+                  margin: 0,
+                  padding: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 10,
+                  position: "relative",
+                  zIndex: 1,
+                  flex: 1,
+                }}
+              >
+                {tier.benefits.map((item, i) => (
+                  <li
+                    key={i}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 10,
+                      fontSize: 14,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <CheckIcon color={tier.checkColor} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer note */}
+        <p
+          style={{
+            fontSize: 11,
+            color: "#aaa",
+            textAlign: "center",
+            marginTop: 20,
+          }}
+        >
+          *Stars & benefits subject to change. See full terms at
+          starbucks.com/rewards.
+        </p>
+      </div>
     </div>
   );
 }
