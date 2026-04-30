@@ -415,4 +415,4 @@ export default function Giftcard() {
       </div>
     </div>
   );
-}c
+}
